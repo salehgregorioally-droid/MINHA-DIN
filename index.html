@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Chemin de la Sunnah</title>
+<meta name="claude:search" content="Application en français pour apprendre les bases de l’islam et mémoriser le Coran et des hadiths. On y suit les étapes des ablutions et de la prière, on coche les sourates, on compte ses répétitions et on choisit un programme. Présentation sobre, vert et or.">
+<style>
+:root{--bg:#eef8f1;--card:#fff;--ink:#12261f;--mut:#52685f;--acc:#0d5c46;--on:#fff;--gold:#9a6b10;--line:#cfded6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1a15;--card:#132720;--ink:#e6f0ea;--mut:#9db5aa;--acc:#63c7a3;--on:#08160f;--gold:#e0b354;--line:#27453a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1a15;--card:#132720;--ink:#e6f0ea;--mut:#9db5aa;--acc:#63c7a3;--on:#08160f;--gold:#e0b354;--line:#27453a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main,header,nav{max-width:680px;margin:auto;padding:0 16px}
+h1{font:700 1.9rem/1.2 Georgia,serif;margin:20px 0 4px;color:var(--acc)}
+h2{font:700 1.25rem Georgia,serif;margin:24px 0 8px}
+header p,small{color:var(--mut)}
+nav{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+button[aria-pressed=true],button.go{background:var(--acc);color:var(--on);border-color:var(--acc)}
+details,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+li{margin:6px 0}
+.ar{font:1.55rem/2 'Amiri',serif;direction:rtl;text-align:right;color:var(--gold)}
+label{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+progress{width:100%;accent-color:var(--acc)}
+.hide{filter:blur(7px);user-select:none}
+header{text-align:center}h1{letter-spacing:.04em}
+button{border-radius:99px}.box,details{border-radius:18px}
+.hero{background:linear-gradient(135deg,#0b4738,#1d7a5f);color:#fff;border-radius:22px;padding:18px;margin:14px 0}
+.hero button{background:#fff;color:#0b4738}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid button{border-radius:20px;padding:18px 8px;font-weight:600;font-size:1.05rem}
+.grid span{display:block;font-size:2.4rem}
+.v{border-bottom:1px solid var(--line);padding:10px 0}
+#n{font:700 3rem Georgia,serif;text-align:center;color:var(--acc)}
+header{background:radial-gradient(circle at 80% 0,#23916c,#06382b 70%);border-radius:0 0 32px 32px;padding:22px 16px 18px;box-shadow:0 8px 24px #06382b55}
+header h1{color:#f6cf6b;font-size:2.4rem;margin:0}header p{color:#e4f5ec;margin:6px 0 0}
+h2{color:var(--acc)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 10px 24px #0b473855;border:2px solid #f6cf6b}
+.hero h2{color:#fff}.hero svg{width:42%;max-width:170px;flex:none}
+.grid button{border:0;color:#fff;min-height:128px;box-shadow:0 8px 18px #0003}
+.grid button:nth-child(1){background:linear-gradient(145deg,#17996f,#0a5a43)}
+.grid button:nth-child(2){background:linear-gradient(145deg,#e07a3f,#a83f24)}
+.grid button:nth-child(3){background:linear-gradient(145deg,#c99216,#855a05)}
+.grid button:nth-child(4){background:linear-gradient(145deg,#4c6fd1,#2b3f8f)}
+.grid span{font-size:3rem}
+.box,details{box-shadow:0 4px 14px #0b47381c;border-left:5px solid var(--acc)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&display=swap">
+</head>
+<body>
+<header><h1>MINHA DIN</h1><p>Apprendre l’islam d’après le Coran et les hadiths, un pas à la fois.</p></header>
+<nav id="nav"></nav>
+<main id="m"></main>
+<script>
+const S=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){}return null};
+const d=(t,c)=>`<details><summary>${t}</summary>${c}</details>`;
+const ol=a=>'<ol>'+a.map(x=>`<li>${x}</li>`).join('')+'</ol>';
+const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+
+const P={};
+const L=[['Je souhaite découvrir l’islam','Découvrir','Lisez la page Découvrir, à votre rythme, et notez vos questions.'],['Je suis converti ou débutant','Converti','Commencez par les ablutions, la prière et Al-Fâtiha. Programme conseillé : Découverte, 30 jours.'],['Je connais les bases','Pratiquant','Renforcez la Sunnah au quotidien. Programme conseillé : Doux ou Régulier.'],['Je veux mémoriser','Coran','Avancez pas à pas, puis révisez chaque jour. Programme conseillé : Régulier, avec un enseignant si possible.']];
+P['Accueil']=()=>{const i=S('lv');return `<h2>As-salâm ʿalaykum</h2><p>Où en êtes-vous ?</p>${L.map((l,j)=>`<p><button aria-pressed="${i===j}" onclick="pick(${j})">${l[0]}</button></p>`).join('')}${L[i]?`<div class="box">${L[i][2]}<p><button class="go" onclick="show('${L[i][1]}')">Commencer</button></p></div>`:''}`};
+function pick(i){S('lv',i);show('Accueil')}
+const J=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+function sync(){const r=S('r')||{};['q','h'].forEach(k=>Object.entries(S(k)||{}).forEach(([id,on])=>{const c=k+id;if(!on)delete r[c];else if(!r[c])r[c]={s:0,n:J()+1}}));S('r',r);return r}
+function rev(c,ok){const r=sync(),x=r[c];if(!x)return;x.s=ok?x.s+1:0;x.n=J()+(ok?[1,3,7,30][Math.min(x.s,3)]:1);S('r',r);show('Révisions')}
+P['Révisions']=()=>{const e=Object.entries(sync()),t=J(),name=c=>c[0]=='q'?(Q.find(q=>q[1]==c.slice(1))||[''])[0]:'Hadith : '+H[c.slice(1)][1],due=e.filter(([c,x])=>x.n<=t),later=e.filter(([c,x])=>x.n>t).sort((a,b)=>a[1].n-b[1].n),cat=s=>s<2?'Nouveau':s<3?'Récent':'Ancien';return `<h2>À réviser aujourd’hui</h2>${due.length>5?'<div class="box">Plus de 5 révisions en attente : n’apprenez rien de nouveau avant de les avoir faites.</div>':''}${due.map(([c,x])=>`<div class="box"><b>${name(c)}</b><br><small>${cat(x.s)}</small><p><button class="go" onclick="rev('${c}',1)">Bien récité</button> <button onclick="rev('${c}',0)">Difficile</button></p></div>`).join('')||`<p>${e.length?'Rien à réviser aujourd’hui.':'Cochez une sourate ou un hadith mémorisé : ses révisions apparaîtront ici.'}</p>`}${later.length?'<h2>Prochaines révisions</h2><ul>'+later.map(([c,x])=>`<li>${name(c)} <small>dans ${x.n-t} j</small></li>`).join('')+'</ul>':''}`};
+P['Découvrir']=`<h2>Qu’est-ce que l’islam ?</h2><p>La soumission à Allah seul, en L’adorant sans rien Lui associer, et en suivant Son dernier messager, Muhammad ﷺ.</p>
+<div class="box"><div class="ar">قُلْ هُوَ اللَّهُ أَحَدٌ</div>« Dis : Il est Allah, Unique. » (Coran 112:1)</div>
+${d('La Shahada, porte d’entrée','<div class="ar">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</div><p><b>Ash-hadu an lâ ilâha illa-llâh, wa ash-hadu anna Muhammadan rasûlu-llâh.</b></p><p>« J’atteste qu’il n’y a pas de divinité digne d’adoration en dehors d’Allah, et que Muhammad est Son messager. » On la prononce avec sincérité, en comprenant son sens. Aucun intermédiaire n’est obligatoire.</p>')}
+${d('Les 5 piliers (Bukhari 8, Muslim 16)',ol(['L’attestation de foi','La prière, cinq fois par jour','La zakat, l’aumône obligatoire','Le jeûne du Ramadan','Le pèlerinage, pour qui en a la capacité']))}
+${d('Les 6 piliers de la foi (Muslim 8)',ol(['Allah','Ses anges','Ses livres','Ses messagers','Le Jour dernier','Le destin, bon ou mauvais']))}
+${d('Et Jésus ?','<p>Les musulmans aiment et croient en ʿIsâ (Jésus), né de Marie sans père : un grand prophète, non une divinité ni le fils de Dieu.</p>')}
+${d('Que veut dire « suivre la Sunnah » ?','<p>Suivre la voie du Prophète ﷺ telle qu’elle est authentiquement rapportée. Il a dit que tout acte religieux non conforme à notre enseignement est rejeté (Muslim 1718).</p>')}`;
+
+P['Converti']=`<h2>Vos premiers pas</h2><p>Allez doucement. L’islam efface les péchés qui l’ont précédé (Muslim 121).</p>
+${ol(['Prononcer la Shahada','Faire le ghusl (grand lavage du corps entier)','Apprendre les ablutions','Apprendre Al-Fâtiha','Commencer les cinq prières, même avec un aide-mémoire','Trouver une mosquée et une personne savante et patiente'])}
+<h2>Les ablutions (Coran 5:6)</h2>
+${ol(['Intention dans le cœur, puis « Bismillah »','Laver les mains 3 fois','Rincer la bouche et le nez','Laver le visage','Laver les bras jusqu’aux coudes inclus, le droit d’abord','Passer les mains mouillées sur la tête et les oreilles, 1 fois','Laver les pieds jusqu’aux chevilles incluses'])}
+<small>Une fois suffit, trois est la Sunnah (sauf la tête). Sans eau, ou si elle nuit : tayammum (terre propre, visage et mains).</small>
+<h2>La prière</h2><p>« Priez comme vous m’avez vu prier » (Bukhari 631). Purifié, à l’heure, vers la qibla :</p>
+${ol(['Intention, puis « Allâhu akbar » en levant les mains','Debout : réciter Al-Fâtiha, puis une sourate dans les 2 premières unités','S’incliner : « Subhâna Rabbiya-l-ʿAdhîm »','Se redresser : « Samiʿa-llâhu liman hamidah, Rabbanâ wa laka-l-hamd »','Se prosterner : « Subhâna Rabbiya-l-Aʿlâ »','S’asseoir : « Rabbi-ghfir lî », puis 2ᵉ prosternation','Assise finale : tashahhud et prière sur le Prophète ﷺ','Saluer à droite puis à gauche : « As-salâmu ʿalaykum wa rahmatu-llâh »'])}
+<div class="box">Unités (rakʿât) : Fajr 2, Dhuhr 4, ʿAsr 4, Maghrib 3, ʿIshâ 4.</div>`;
+
+P['Pratiquant']=`<h2>Raviver sa pratique</h2>
+${d('Les 12 unités surérogatoires (Muslim 728)','<p>2 avant Fajr, 4 avant Dhuhr et 2 après, 2 après Maghrib, 2 après ʿIshâ.</p>')}
+${d('Après la prière (Muslim 597)','<p>33 « Subhâna-llâh », 33 « Al-hamdu li-llâh », 33 « Allâhu akbar », puis « Lâ ilâha illa-llâhu wahdahu lâ sharîka lah… » pour compléter 100.</p>')}
+${d('La régularité (Bukhari 6464, Muslim 783)','<p>Les œuvres les plus aimées d’Allah sont les plus constantes, même petites.</p>')}
+${d('À ajouter peu à peu',ul(['La prière du witr','Le jeûne du lundi et du jeudi','Les invocations du matin et du soir','Une aumône régulière','Un cours de tawhid et de fiqh avec un enseignant fiable']))}`;
+
+const Q=[['Al-Fâtiha',1,7],['Al-Ikhlâs',112,4],['Al-Falaq',113,5],['An-Nâs',114,6],['Al-Masad',111,5],['An-Nasr',110,3],['Al-Kâfirûn',109,6],['Al-Kawthar',108,3],['Al-Mâʿûn',107,7],['Quraysh',106,4],['Al-Fîl',105,5],['Al-Humaza',104,9],['Al-ʿAsr',103,3],['At-Takâthur',102,8],['Al-Qâriʿa',101,11],['Al-ʿÂdiyât',100,11],['Az-Zalzala',99,8],['Al-Bayyina',98,8],['Al-Qadr',97,5],['Al-ʿAlaq',96,19],['At-Tîn',95,8],['Ash-Sharh',94,8],['Ad-Duhâ',93,11]];
+P['Coran']=()=>`<h2>Mémoriser un passage, pas à pas</h2>
+${ol(['Intention sincère, même heure chaque jour, même exemplaire du Coran','Écouter un récitateur 5 fois (Al-Husary est lent et clair)','Lire en regardant le texte arabe, faire corriger sa prononciation','Répéter le verset 1 en regardant, 10 fois, puis de mémoire, 10 fois','Même chose pour le verset 2','Réciter 1 et 2 ensemble 10 fois, puis continuer ainsi','Réciter le passage dans vos prières','Réviser le lendemain, puis à 3, 7 et 30 jours'])}
+<div class="box"><div id="n">${S('n')||0}</div><button class="go" onclick="cnt(1)">+1 répétition</button> <button onclick="cnt(0)">Remettre à zéro</button></div>
+<p><a href="https://quran.com/fr" target="_blank" rel="noopener" style="color:var(--acc)">Lire et écouter sur Quran.com</a></p>
+<h2>Mes sourates</h2><progress id="pr" max="${Q.length}"></progress><small id="pt"></small>
+${Q.map(q=>`<label><input type="checkbox" data-s="${q[1]}" ${(S('q')||{})[q[1]]?'checked':''}>${q[1]}. ${q[0]} <small>${q[2]} versets</small></label>`).join('')}`;
+
+const H=[['إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ','Les actes ne valent que par les intentions.','Bukhari 1, Muslim 1907'],['الدِّينُ النَّصِيحَةُ','La religion, c’est le conseil sincère.','Muslim 55'],['لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ','Nul ne croit pleinement tant qu’il n’aime pour son frère ce qu’il aime pour lui-même.','Bukhari 13, Muslim 45'],['مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ','Qui croit en Allah et au Jour dernier, qu’il dise du bien ou se taise.','Bukhari 6018, Muslim 47'],['لَا تَغْضَبْ','Ne te mets pas en colère.','Bukhari 6116'],['الطُّهُورُ شَطْرُ الْإِيمَانِ','La purification est la moitié de la foi.','Muslim 223'],['يَسِّرُوا وَلَا تُعَسِّرُوا','Facilitez et ne compliquez pas.','Bukhari 69'],['خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ','Le meilleur d’entre vous est celui qui apprend le Coran et l’enseigne.','Bukhari 5027']];
+P['Hadiths']=()=>`<h2>Mémoriser un hadith</h2>
+${ol(['Lire le sens et la source','Écouter ou faire lire l’arabe par quelqu’un de compétent','Couper en petits morceaux, répéter chacun 10 fois','Cacher le texte et réciter','Le mettre en pratique le jour même','Réviser à 1, 3, 7 et 30 jours'])}
+${H.map((h,i)=>`<div class="box"><div class="ar" id="h${i}">${h[0]}</div><p>${h[1]}<br><small>${h[2]}</small></p><button onclick="document.getElementById('h${i}').classList.toggle('hide')">Cacher ou montrer</button> <label><input type="checkbox" data-h="${i}" ${(S('h')||{})[i]?'checked':''}>Mémorisé</label></div>`).join('')}
+<small>Ensuite : les « 40 hadiths » de l’imam An-Nawawî.</small>`;
+
+P['Programmes']=`<h2>Choisissez votre rythme</h2><small>Durées approximatives, à 6 jours par semaine avec 1 jour de révision.</small>
+${d('Découverte, 30 jours (nouveau converti)',ul(['Jours 1 à 7 : Shahada, ablutions','Jours 8 à 20 : Al-Fâtiha, 1 verset tous les 2 jours, et gestes de la prière','Jours 21 à 30 : Al-Ikhlâs, puis le hadith des intentions']))}
+${d('Doux : 10 minutes par jour','<p>2 versets par jour : la 30ᵉ partie (Juz ʿAmma) en 11 mois environ. 1 hadith par semaine.</p>')}
+${d('Régulier : 30 minutes par jour','<p>5 versets par jour : Juz ʿAmma en 4 à 5 mois. 2 hadiths par semaine.</p>')}
+${d('Soutenu : 1 h 30 par jour, avec enseignant','<p>Une demi-page par jour : tout le Coran en 4 ans environ. Les 40 hadiths en 3 à 4 mois.</p>')}
+${d('Intensif : 3 h par jour, avec enseignant','<p>1 page par jour : tout le Coran en 2 ans environ. À choisir seulement si la révision tient.</p>')}
+<h2>La séance type</h2>${ul(['Nouveau (après Fajr si possible) : le passage du jour','Récent : les 7 derniers jours','Ancien : une part tournante de tout le reste'])}
+<div class="box">Règle d’or : si la révision devient faible, arrêtez le nouveau. Le Prophète ﷺ a recommandé d’entretenir le Coran, car il s’oublie vite (Bukhari 5033).</div>
+<p><small>Cette application est un aide-mémoire, pas un savant. Pour vos cas personnels, interrogez une personne de science.</small></p>`;
+
+const V={1:['بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ|Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux.','الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ|Louange à Allah, Seigneur des mondes.','الرَّحْمَٰنِ الرَّحِيمِ|Le Tout Miséricordieux, le Très Miséricordieux.','مَالِكِ يَوْمِ الدِّينِ|Maître du Jour de la rétribution.','إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ|C’est Toi que nous adorons, et Toi dont nous implorons l’aide.','اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ|Guide-nous dans le droit chemin.','صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ|Le chemin de ceux que Tu as comblés de bienfaits, non de ceux qui ont encouru Ta colère, ni des égarés.'],112:['قُلْ هُوَ اللَّهُ أَحَدٌ|Dis : Il est Allah, Unique.','اللَّهُ الصَّمَدُ|Allah, Celui dont tous dépendent.','لَمْ يَلِدْ وَلَمْ يُولَدْ|Il n’a pas engendré et n’a pas été engendré.','وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ|Et nul n’est égal à Lui.'],113:['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ|Dis : Je cherche protection auprès du Seigneur de l’aube,','مِن شَرِّ مَا خَلَقَ|contre le mal de ce qu’Il a créé,','وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ|contre le mal de l’obscurité quand elle s’étend,','وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ|contre le mal de celles qui soufflent sur les nœuds,','وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ|et contre le mal de l’envieux quand il envie.'],114:['قُلْ أَعُوذُ بِرَبِّ النَّاسِ|Dis : Je cherche protection auprès du Seigneur des hommes,','مَلِكِ النَّاسِ|le Souverain des hommes,','إِلَٰهِ النَّاسِ|le Dieu des hommes,','مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ|contre le mal du tentateur furtif,','الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ|qui souffle le mal dans les poitrines des hommes,','مِنَ الْجِنَّةِ وَالنَّاسِ|qu’il soit djinn ou homme.']};
+const nm=n=>Q.find(q=>q[1]==n)[0];
+let hid=false,qz;
+function lire(n,h){S('last',n);hid=!!h;show('Lire')}
+P['Lire']=()=>{const n=S('last')||1;return `<p>${Object.keys(V).map(k=>`<button aria-pressed="${k==n}" onclick="lire(${k},${hid})">${nm(k)}</button>`).join(' ')}</p><p><button onclick="lire(${n},${!hid})">${hid?'Montrer le texte':'Cacher pour réciter'}</button> <a style="color:var(--acc)" target="_blank" rel="noopener" href="https://quran.com/${n}">Écouter sur Quran.com</a></p>${V[n].map((v,i)=>{const [a,f]=v.split('|');return `<div class="v"><div class="ar ${hid?'hide':''}" onclick="this.classList.toggle('hide')">${a}</div><small>${i+1}. ${f}</small></div>`}).join('')}<p><small>Traduction du sens, à faire vérifier.</small></p>`};
+P['Test']=()=>{const ks=Object.keys(V),k=ks[Math.random()*ks.length|0],v=V[k].map(x=>x.split('|')[0]),i=Math.random()*(v.length-1)|0;qz=v[i+1];const o=[qz,...v.filter((x,j)=>j!=i&&j!=i+1).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);return `<h2>Quelle est la suite ?</h2><small>${nm(k)}</small><div class="box ar">${v[i]}</div>${o.map(x=>`<p><button class="ar" style="width:100%;white-space:normal" onclick="this.style.borderColor=this.textContent==qz?'#1d9a6c':'#c0392b';this.style.borderWidth='3px'">${x}</button></p>`).join('')}<button class="go" onclick="show('Test')">Question suivante</button>`};
+const A0=P['Accueil'];
+P['Accueil']=()=>`<div class="hero"><div>Dernière lecture<h2 style="margin:4px 0 10px">${nm(S('last')||1)}</h2><button onclick="lire(S('last')||1)">Continuer</button></div><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M25 82 85 48M95 82 35 48" stroke="#d9a441" stroke-width="8" stroke-linecap="round"/><path d="M60 20Q35 4 6 14V52Q35 42 60 58Q85 42 114 52V14Q85 4 60 20Z" fill="#fffaf0" stroke="#f6cf6b" stroke-width="4"/><path d="M60 20V58M17 24q17-4 32 4M17 34q17-4 32 4M71 28q15-8 32-4M71 38q15-8 32-4" stroke="#1d7a5f" stroke-width="2" fill="none"/></svg></div><div class="grid">${[['📖','Coran',"show('Coran')"],['🎧','Lire et écouter',"lire(S('last')||1)"],['📝','Test',"show('Test')"],['🎙️','Réciter',"lire(S('last')||1,true)"]].map(t=>`<button onclick="${t[2]}"><span>${t[0]}</span>${t[1]}</button>`).join('')}</div>`+A0();
+let cur='Accueil';
+const nav=document.getElementById('nav'),m=document.getElementById('m');
+function show(k){cur=k;m.innerHTML=typeof P[k]=='function'?P[k]():P[k];[...nav.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent==k));prog()}
+function prog(){const p=document.getElementById('pr');if(!p)return;const n=m.querySelectorAll('[data-s]:checked').length;p.value=n;document.getElementById('pt').textContent=n+' sur '+Q.length+' mémorisées'}
+function cnt(x){const n=x?(S('n')||0)+1:0;S('n',n);document.getElementById('n').textContent=n}
+m.addEventListener('change',e=>{const t=e.target,k=t.dataset.s?'q':'h',o=S(k)||{};o[t.dataset.s||t.dataset.h]=t.checked;S(k,o);sync();prog()});
+Object.keys(P).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{show(k);scrollTo(0,0)};nav.appendChild(b)});
+show(cur);
+</script>
+</body>
+</html>
